@@ -11,5 +11,8 @@
 
 Ohm's Law -> V = I * R [Voltage = Current * Resistance]
 
+
+## Pictures
+
 ![Project Screenshot](images/main_pic.png)
 ![Calculator Screenshot](images/py_prog.png)
