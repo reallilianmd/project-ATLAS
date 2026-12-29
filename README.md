@@ -13,3 +13,7 @@
 
 ![Project Screenshot](images/main_pic.png)
 ![Calculator Screenshot](images/py_prog.png)
+![Ad_identifier_1](images/a1.png)
+![Ad_identifier_2](images/a2.png)
+![Ad_identifier_3](images/a3.png)
+
