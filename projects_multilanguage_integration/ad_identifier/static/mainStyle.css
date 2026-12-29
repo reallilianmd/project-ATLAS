@@ -1,0 +1,485 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+:root {
+    --background: #090b0e;
+    --surface: #11151a;
+    --surface-light: #191f26;
+    --border: #252d35;
+    --text: #edf2f5;
+    --muted: #89949e;
+    --accent: #36e58c;
+    --accent-dark: #1ab76b;
+}
+
+* {
+    box-sizing: border-box;
+    text-align: center;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 45px 6%;
+
+    background:
+        radial-gradient(ellipse at 50% 0%, #15251f 0%, transparent 45%),
+        var(--background);
+
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* =========================================
+   HEADER / UPLOAD AREA
+========================================= */
+
+body::before {
+    content: "VISION ANALYSIS SYSTEM";
+    display: block;
+    margin-bottom: 12px;
+
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+body::after {
+    content: "Identify. Analyze. Research.";
+    display: block;
+    width: 100%;
+    margin-top: -8px;
+    margin-bottom: 35px;
+
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* =========================================
+   UPLOAD FORM
+========================================= */
+
+#form {
+    width: min(90%, 900px);
+    margin: 30px auto;
+    padding: 20px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    background: rgba(20, 25, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+}
+
+#imageInput {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#imageInput::file-selector-button {
+    padding: 10px 15px;
+    margin-right: 12px;
+
+    background: var(--surface-light);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+#imageInput::file-selector-button:hover {
+    border-color: var(--accent);
+}
+
+#form button {
+    padding: 12px 22px;
+
+    background: var(--accent);
+    color: #07130c;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+#form button:hover {
+    background: #65f5a9;
+    transform: translateY(-1px);
+}
+
+#form button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   OUTPUT / IMAGE WORKSPACE
+========================================= */
+
+#output {
+    width: fit-content;
+    max-width: 100%;
+    margin: 30px auto;
+}
+
+#output:empty {
+    display: none;
+}
+
+#output:not(:empty) {
+    width: fit-content;
+    max-width: 100%;
+    margin: 30px auto;
+    padding: 12px;
+
+    background: rgba(17, 21, 26, .8);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+#stage {
+    position: relative;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: auto;
+}
+
+#stage > img {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+    max-height: 80vh;
+
+    height: auto;
+
+    margin: auto;
+    border-radius: 8px;
+}
+
+/* =========================================
+   DETECTION BOXES
+========================================= */
+
+.ad-item {
+    position: absolute;
+    cursor: pointer;
+    transition: filter .2s;
+}
+
+.ad {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid rgba(54, 229, 140, .8);
+    background: transparent;
+
+    transition: transform .2s, filter .2s;
+}
+
+.ad-item:hover {
+    z-index: 10;
+}
+
+.ad-item:hover .ad {
+    transform: scale(1.01);
+    filter: brightness(1.1);
+}
+
+/* =========================================
+   RESEARCH OVERLAY
+========================================= */
+
+#detailOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    gap: 25px;
+
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(18px);
+}
+
+#detailOverlay.active {
+    display: flex;
+    animation: overlayAppear .25s ease;
+}
+
+#detailOverlay > canvas {
+    display: block;
+
+    width: auto;
+    max-width: 48%;
+    max-height: 75vh;
+
+    height: auto;
+    object-fit: contain;
+
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+
+    box-shadow: 0 0 35px rgba(54, 229, 140, .12);
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+#closeDetail {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 1001;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    background: rgba(20, 20, 20, 0.65);
+    color: white;
+
+    font-size: 28px;
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+#closeDetail:hover {
+    transform: rotate(90deg) scale(1.1);
+    background: rgba(255, 70, 70, 0.85);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+#closeDetail:active {
+    transform: rotate(90deg) scale(0.9);
+}
+
+/* =========================================
+   RESEARCH PANEL
+========================================= */
+
+#companyInfo {
+    width: min(440px, 42%);
+    max-height: 75vh;
+
+    overflow-y: auto;
+    padding: 30px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .35);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+#companyInfo h2 {
+    margin: 0 0 22px;
+
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+#companyInfo h3 {
+    margin-top: 24px;
+
+    color: var(--accent);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+#companyInfo p {
+    color: #b4bec7;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#companyInfo img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 170px;
+
+    margin: 15px auto;
+    border-radius: 8px;
+}
+
+#companyInfo a {
+    color: var(--accent);
+    font-size: 13px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+#companyInfo a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   SEARCH RESULTS
+========================================= */
+
+.research-result {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+}
+
+.research-result a {
+    display: inline-block;
+    margin-bottom: 7px;
+
+    color: #e4f7ed;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.research-result p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes overlayAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+    body {
+        padding: 25px 4%;
+    }
+
+    #form {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #form button {
+        width: 100%;
+    }
+
+    #output:not(:empty) {
+        width: fit-content;
+        max-width: 100%;
+        padding: 8px;
+    }
+
+    #stage {
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    #stage > img {
+        max-width: 100%;
+        max-height: 65vh;
+    }
+
+    #detailOverlay {
+        flex-direction: column;
+        justify-content: flex-start;
+
+        overflow-y: auto;
+        padding: 85px 18px 25px;
+        gap: 25px;
+    }
+
+    #detailOverlay > canvas {
+        max-width: 100%;
+        max-height: 35vh;
+    }
+
+    #companyInfo {
+        width: 100%;
+        max-width: 600px;
+        max-height: none;
+    }
+
+    #closeDetail {
+        top: 18px;
+        left: 18px;
+    }
+}
+
+
+/* Restore left-aligned form text */
+#form,
+#form * {
+    text-align: left;
+}
+
+#form button {
+    text-align: center;
+}
