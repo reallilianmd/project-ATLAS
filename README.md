@@ -6,10 +6,7 @@
 
 27.12 - First succesful Link between Python and C++
 
-
-## Notes
-
-Ohm's Law -> V = I * R [Voltage = Current * Resistance]
+28.12 - AI image recognition used in a real world case scenario - Ad identifier
 
 
 ## Pictures
